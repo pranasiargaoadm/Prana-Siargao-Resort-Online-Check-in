@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prana Siargao — Online Check‑In</title>
+  <style>
+    /* ====== Simple, editable style ====== */
+    :root{--accent:#0b7b6f;--muted:#666}
+    body{font-family:Inter, system-ui, Arial; margin:0; background:#f7faf9; color:#222}
+    header{background:white;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:18px 24px;display:flex;gap:16px;align-items:center}
+    .logo{height:56px}
+    .container{max-width:880px;margin:28px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:24px}
+    .card{background:white;border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(12,20,30,.04)}
+    h1{margin:0 0 6px}
+    p.lead{color:var(--muted);margin:0 0 12px}
+    label{display:block;margin:10px 0 6px;font-weight:600}
+    input[type=text], input[type=date], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+    input[type=file]{padding:6px 2px}
+    .rules{height:140px;overflow:auto;border:1px solid #eee;padding:10px;border-radius:8px;background:#fafafa}
+    .btn{display:inline-block;padding:10px 14px;border-radius:9px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    .socials a{margin-right:8px;text-decoration:none;color:var(--accent)}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <!-- EDIT: replace src with your logo file path or URL -->
+    <img class="logo" src="/path/to/logo.png" alt="Prana Siargao Resort logo">
+    <div>
+      <strong>Prana Siargao Resort</strong>
+      <div class="muted small">Relax • Recharge • Reconnect</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- LEFT: Form -->
+      <section class="card">
+        <h1>Online Check‑In</h1>
+        <p class="lead">Please complete this form to register guests for your upcoming stay. All passport photos are required for each guest staying at Prana Siargao Resort.</p>
+
+        <form id="checkinForm">
+          <label for="bookerName">Full name (as on booking)</label>
+          <input id="bookerName" name="bookerName" type="text" placeholder="Juan Dela Cruz" required>
+
+          <label for="contactNumber">WhatsApp / Contact Number</label>
+          <input id="contactNumber" name="contactNumber" type="text" placeholder="+63 912 345 6789" required>
+
+          <label for="checkInDate">Check‑in date</label>
+          <input id="checkInDate" name="checkInDate" type="date" required>
+
+          <label for="checkOutDate">Check‑out date</label>
+          <input id="checkOutDate" name="checkOutDate" type="date" required>
+
+          <label for="guestsCount">Number of guests (staying)</label>
+          <select id="guestsCount" name="guestsCount">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+
+          <label for="passportFiles">Passport photo(s) of all guests (jpg, png, pdf). You may select multiple files.</label>
+          <input id="passportFiles" name="passportFiles" type="file" accept="image/*,application/pdf" multiple required>
+
+          <label for="notes">Special requests / Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Late arrival, dietary needs, etc."></textarea>
+
+          <label>Rules &amp; Regulations</label>
+          <div class="rules" id="rulesText">
+            <!-- EDIT: Replace the text below with your resort rules; keep as plain text or simple HTML -->
+            <strong>Prana Siargao Resort Rules &amp; Regulations</strong>
+            <ol>
+              <li>Check‑in time is 2:00 PM; check‑out is 12:00 PM.</li>
+              <li>Quiet hours: 10:00 PM to 7:00 AM.</li>
+              <li>All guests must present valid passports upon arrival.</li>
+              <li>No smoking inside rooms.</li>
+              <li>Respect our staff and other guests. Any damages will be charged to the guest.</li>
+            </ol>
+          </div>
+
+          <div style="margin-top:10px">
+            <input type="checkbox" id="agreeRules" required>
+            <label for="agreeRules" class="small">I have read and agree to the Prana Siargao Resort Rules &amp; Regulations.</label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="btn" id="submitBtn" type="submit">Submit Check‑In</button>
+            <span id="status" class="muted" style="margin-left:10px"></span>
+          </div>
+        </form>
+
+        <div id="responseArea" style="margin-top:12px"></div>
+      </section>
+
+      <!-- RIGHT: About / Contact / Location -->
+      <aside>
+        <div class="card" style="margin-bottom:16px">
+          <h3>About Us</h3>
+          <p class="muted small">EDIT THIS: A short editable paragraph about Prana Siargao Resort. Describe your vibe, facilities, or welcome message.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3>Contact</h3>
+          <!-- EDIT: replace contact details below -->
+          <p class="small"><strong>Phone / WhatsApp:</strong><br>+63 912 345 6789</p>
+          <p class="small"><strong>Email:</strong><br>reservations@pranasiargao.com</p>
+          <div class="socials small">
+            <!-- EDIT: replace with your social links -->
+            <a href="#" id="fbLink">Facebook</a>
+            <a href="#" id="igLink">Instagram</a>
+            <a href="#" id="tiktokLink">TikTok</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Location</h3>
+          <!-- EDIT: replace the embedded map src if you'd like to use a Google Maps embed link -->
+          <p class="small">Brgy. Dapa — Siargao Island, Philippines</p>
+          <div style="width:100%;height:160px;background:#eef;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#444">Map embed placeholder</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © Prana Siargao Resort — please contact reservations for any questions.
+    </footer>
+  </main>
+
+  <script>
+    // ====== CONFIG: Paste your Google Apps Script Web App URL here ======
+    // Example: const GOOGLE_SCRIPT_WEB_APP = 'https://script.google.com/macros/s/AKfy.../exec';
+    const GOOGLE_SCRIPT_WEB_APP = 'REPLACE_WITH_YOUR_GOOGLE_SCRIPT_WEB_APP_URL';
+
+    const form = document.getElementById('checkinForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const status = document.getElementById('status');
+    const responseArea = document.getElementById('responseArea');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+
+      // Basic validation: ensure rules checked
+      const agree = document.getElementById('agreeRules');
+      if (!agree.checked) {
+        status.textContent = 'You must agree to the Rules & Regulations to proceed.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // Collect form data
+      const fd = new FormData();
+      fd.append('bookerName', document.getElementById('bookerName').value);
+      fd.append('contactNumber', document.getElementById('contactNumber').value);
+      fd.append('checkInDate', document.getElementById('checkInDate').value);
+      fd.append('checkOutDate', document.getElementById('checkOutDate').value);
+      fd.append('guestsCount', document.getElementById('guestsCount').value);
+      fd.append('notes', document.getElementById('notes').value);
+
+      // Attach files (passport images). We'll send files as blobs so Apps Script can handle them.
+      const fileInput = document.getElementById('passportFiles');
+      for (let i = 0; i < fileInput.files.length; i++) {
+        fd.append('passportFiles', fileInput.files[i], fileInput.files[i].name);
+      }
+
+      try {
+        const resp = await fetch(GOOGLE_SCRIPT_WEB_APP, {
+          method: 'POST',
+          body: fd
+        });
+        const text = await resp.text();
+        responseArea.innerHTML = '<div style="padding:10px;background:#eef;border-radius:8px">' + text + '</div>';
+      } catch (err) {
+        responseArea.innerHTML = '<div style="padding:10px;background:#fee;border-radius:8px">Network error: ' + err.message + '</div>';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Check‑In';
+    });
+  </script>
+
+  <!--
+  ======= GOOGLE APPS SCRIPT (Server) =======
+  Save the script below as a Google Apps Script project, publish -> Deploy -> New deployment -> Select "Web app" ->
+  Execute as: Me  |  Who has access: Anyone (even anonymous)  --> then copy the web app URL and place it into the
+  GOOGLE_SCRIPT_WEB_APP constant above.
+
+  // ---------- START Apps Script Code (paste into Code.gs) ----------
+  function doPost(e) {
+    try {
+      // If request is multipart/form-data (FormData with files), use the following approach
+      var folderId = 'REPLACE_WITH_FOLDER_ID_TO_SAVE_PASSPORT_IMAGES';
+      var sheetId = 'REPLACE_WITH_GOOGLE_SHEET_ID_TO_APPEND';
+
+      var folder = DriveApp.getFolderById(folderId);
+      var sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Sheet1');
+
+      // Basic fields
+      var bookerName = e.parameter.bookerName || '';
+      var contactNumber = e.parameter.contactNumber || '';
+      var checkInDate = e.parameter.checkInDate || '';
+      var checkOutDate = e.parameter.checkOutDate || '';
+      var guestsCount = e.parameter.guestsCount || '';
+      var notes = e.parameter.notes || '';
+
+      // Handle uploaded files
+      var fileUrls = [];
+      if (e && e.files) {
+        for (var key in e.files) {
+          var fileBlob = e.files[key];
+          var file = folder.createFile(fileBlob);
+          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          fileUrls.push(file.getUrl());
+        }
+      }
+
+      // Append row to sheet (adjust columns as you like)
+      var row = [new Date(), bookerName, contactNumber, checkInDate, checkOutDate, guestsCount, notes, fileUrls.join('; ')];
+      sheet.appendRow(row);
+
+      return ContentService.createTextOutput('Check‑in submitted. Thank you!').setMimeType(ContentService.MimeType.TEXT);
+    } catch (err) {
+      return ContentService.createTextOutput('Error: ' + err.toString()).setMimeType(ContentService.MimeType.TEXT);
+    }
+  }
+
+  // ---------- NOTES ----------
+  1) To get folderId: create a folder in your Google Drive, right click -> Get link -> the long id in the URL is the folder id.
+  2) To get sheetId: open your Google Sheet and copy the ID from the URL.
+  3) In Apps Script project manifest (appsscript.json) you might need the Drive advanced service; if the simple e.files approach fails,
+     switch to using the "ContentService" & UrlFetch to parse multipart bodies, or use an Apps Script library — the above works for many cases.
+  4) Security: storing passport scans is sensitive. Make sure your Google Drive folder permissions are handled properly.
+
+  -->
+</body>
+</html>
